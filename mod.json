@@ -1,0 +1,86 @@
+{
+	"geode": "4.6.0",
+	"gd": {
+		"android": "2.2081"
+	},
+	"id": "yourname.mobile-optimizer",
+	"name": "Mobile Optimizer",
+	"version": "v1.0.0",
+	"developer": "YourName",
+	"description": "Safe performance tweaks for Android: particle limiter, particle culling, UI label dedup, texture cache trimming. Never touches physics or hitboxes.",
+	"tags": ["performance", "utility"],
+	"settings": {
+		"safe-mode": {
+			"type": "bool",
+			"name": "Safe Mode",
+			"description": "Disables ALL hooks of this mod at runtime. Turn on if some level behaves strangely.",
+			"default": false
+		},
+		"particle-limiter": {
+			"type": "bool",
+			"name": "Particle Limiter",
+			"description": "Adaptive reduction of particle emission when frame time grows, plus a per-system hard cap. Visual only.",
+			"default": true
+		},
+		"target-fps": {
+			"type": "int",
+			"name": "Target FPS",
+			"description": "FPS your device normally holds. Particles are thinned out when frame time exceeds this target. Set 30 if your phone is capped at 30.",
+			"default": 60,
+			"min": 30,
+			"max": 120,
+			"control": { "input": true, "slider": true }
+		},
+		"min-particle-scale": {
+			"type": "float",
+			"name": "Min Particle Density",
+			"description": "Lowest emission multiplier the limiter may reach (1.0 = never thin out).",
+			"default": 0.25,
+			"min": 0.05,
+			"max": 1.0,
+			"control": { "input": true, "slider": true }
+		},
+		"max-particles-per-system": {
+			"type": "int",
+			"name": "Max Particles per System",
+			"description": "Hard cap of alive particles for one emitter. New particles stop spawning above it.",
+			"default": 200,
+			"min": 20,
+			"max": 1000,
+			"control": { "input": true, "slider": true }
+		},
+		"particle-culling": {
+			"type": "bool",
+			"name": "Skip Drawing Off-screen Particles",
+			"description": "Skips only the draw call of particle emitters far outside the screen. Simulation still runs.",
+			"default": true
+		},
+		"cull-margin": {
+			"type": "int",
+			"name": "Culling Margin",
+			"description": "Distance (in points) outside the screen where emitters are still drawn. Raise it if particles pop in at screen edges.",
+			"default": 300,
+			"min": 100,
+			"max": 1000,
+			"control": { "input": true, "slider": true }
+		},
+		"label-dedup": {
+			"type": "bool",
+			"name": "Skip Redundant Label Updates",
+			"description": "EXPERIMENTAL. Ignores setString() with identical text on bitmap labels (less relayout and allocations in UI).",
+			"default": false
+		},
+		"trim-on-background": {
+			"type": "bool",
+			"name": "Trim Textures on Minimize",
+			"description": "Frees unused textures when the game goes to background (fewer OOM kills).",
+			"default": true
+		},
+		"trim-on-level-exit": {
+			"type": "bool",
+			"name": "Trim Textures after Level Exit",
+			"description": "Frees unused textures ~1.5 s after leaving a level.",
+			"default": true
+		}
+	}
+}
